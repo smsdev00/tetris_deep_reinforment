@@ -1,0 +1,1 @@
+/home/sms/code/tetris/trainer/target/release/tetris_trainer: /home/sms/code/tetris/trainer/src/agent.rs /home/sms/code/tetris/trainer/src/engine.rs /home/sms/code/tetris/trainer/src/features.rs /home/sms/code/tetris/trainer/src/main.rs /home/sms/code/tetris/trainer/src/nn.rs

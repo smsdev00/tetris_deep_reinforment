@@ -1,0 +1,131 @@
+.app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: monospace;
+  color: #e0e0e0;
+}
+
+h1 {
+  margin: 0.5rem 0;
+  font-size: 2rem;
+  letter-spacing: 0.3em;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.toolbar button,
+.model-controls button {
+  background: #2a2a3e;
+  color: #ccc;
+  border: 1px solid #444;
+  padding: 0.4rem 0.8rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: monospace;
+  font-size: 0.85rem;
+}
+
+.toolbar button:hover:not(:disabled),
+.model-controls button:hover:not(:disabled) {
+  background: #3a3a5e;
+}
+
+.toolbar button:disabled,
+.model-controls button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.mode-badge {
+  background: #3a3a5e;
+  padding: 0.4rem 0.8rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  border: 1px solid #555;
+}
+
+.model-controls {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.model-info {
+  margin-bottom: 0.5rem;
+}
+
+.model-badge {
+  font-size: 0.8rem;
+  color: #4ade80;
+  font-weight: bold;
+}
+
+/* Records bar */
+
+.records-bar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.75rem;
+  padding: 0.5rem 1rem;
+  background: #1a1a2e;
+  border: 1px solid #333;
+  border-radius: 6px;
+  min-width: 360px;
+  justify-content: center;
+}
+
+.record-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.record-label {
+  font-size: 0.8rem;
+  font-weight: bold;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.record-group:first-child .record-label {
+  color: #60a5fa;
+}
+
+.record-group:last-child .record-label {
+  color: #f472b6;
+}
+
+.record-value {
+  font-size: 0.85rem;
+  font-weight: bold;
+  color: #e0e0e0;
+}
+
+.record-detail {
+  font-size: 0.75rem;
+  color: #666;
+}
+
+.record-divider {
+  width: 1px;
+  height: 24px;
+  background: #444;
+}
+
+.hint {
+  margin-top: 0.75rem;
+  color: #666;
+  font-size: 0.8rem;
+  text-align: center;
+  max-width: 500px;
+}
