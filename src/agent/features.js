@@ -42,14 +42,7 @@ export function extractFeatures(state) {
   }
   features.push(holes / (ROWS * COLS));
 
-  // 5. Complete lines ready to clear (1 value)
-  let completeLines = 0;
-  for (let y = 0; y < ROWS; y++) {
-    if (board[y].every(c => c !== 0)) completeLines++;
-  }
-  features.push(completeLines / 4);
-
-  // 6. Bumpiness (sum of height differences) (1 value, normalized)
+  // 5. Bumpiness (sum of height differences) (1 value, normalized)
   let bumpiness = 0;
   for (let x = 0; x < COLS - 1; x++) {
     bumpiness += Math.abs(heights[x] - heights[x + 1]);
@@ -78,16 +71,7 @@ export function extractFeatures(state) {
     features.push(1); // empty
   }
 
-  // 10. Current piece position (normalized)
-  features.push(currentX / COLS);
-  features.push(currentY / ROWS);
-
-  // 11. Current rotation (one-hot, 4 values)
-  for (let r = 0; r < 4; r++) {
-    features.push(currentRotation === r ? 1 : 0);
-  }
-
-  // 12. Level (normalized)
+  // 9b. Level (normalized)
   features.push(Math.min(level, 20) / 20);
 
   // 13. Lines cleared (normalized)
@@ -103,9 +87,9 @@ export function extractFeatures(state) {
   }
   features.push(wells / (ROWS * COLS));
 
-  // Total: 10 + 9 + 1 + 1 + 1 + 1 + 7 + 7 + 8 + 2 + 4 + 1 + 1 + 1 = 54 features
+  // Total: 10 + 9 + 1 + 1 + 1 + 7 + 7 + 8 + 1 + 1 + 1 = 47 features
 
   return features;
 }
 
-export const FEATURE_SIZE = 54;
+export const FEATURE_SIZE = 47;

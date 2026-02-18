@@ -1,7 +1,7 @@
 import * as tf from '@tensorflow/tfjs';
 
-// Actions: 0=left, 1=right, 2=rotateCW, 3=rotateCCW, 4=down, 5=hardDrop, 6=hold
-const NUM_ACTIONS = 7;
+// Placement-based: action = rotation * 10 + col  (0..39)
+const NUM_ACTIONS = 40;
 
 export default class DQNAgent {
   constructor() {
@@ -25,7 +25,7 @@ export default class DQNAgent {
     }
 
     this.model = await tf.loadLayersModel(
-      tf.io.fromMemory(modelTopology, weightSpecs, buf)
+      tf.io.fromMemory({ modelTopology, weightSpecs, weightData: buf })
     );
 
     this.epsilon = meta?.epsilon || 0;

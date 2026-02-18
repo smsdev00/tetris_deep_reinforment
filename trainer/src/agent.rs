@@ -43,10 +43,10 @@ impl DQNAgent {
             epsilon_min: 0.05,
             epsilon_decay: 0.995,
             learning_rate: 0.0001,
-            lr_min: 0.00001,
-            lr_decay: 0.9999,
-            tau: 0.01,
-            train_every: 1,
+            lr_min: 0.0001,
+            lr_decay: 1.0,
+            tau: 0.005,
+            train_every: 4,
             step_count: 0,
         }
     }

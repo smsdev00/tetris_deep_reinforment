@@ -62,6 +62,8 @@ fn export_model(agent: &DQNAgent, filename: &str) {
 
     let layer_names = ["dense", "dense_1", "dense_2"];
 
+    let (_, _, input_size, _) = agent.network.layer_info(0);
+
     for i in 0..agent.network.num_layers() {
         let (weights, biases, in_size, out_size) = agent.network.layer_info(i);
 
@@ -93,7 +95,7 @@ fn export_model(agent: &DQNAgent, filename: &str) {
                     "class_name": "Dense",
                     "config": {
                         "units": 256, "activation": "relu", "use_bias": true,
-                        "name": "dense", "batch_input_shape": [null, 54],
+                        "name": "dense", "batch_input_shape": [null, input_size],
                         "dtype": "float32"
                     }
                 },
@@ -107,7 +109,7 @@ fn export_model(agent: &DQNAgent, filename: &str) {
                 {
                     "class_name": "Dense",
                     "config": {
-                        "units": 7, "activation": "linear", "use_bias": true,
+                        "units": 40, "activation": "linear", "use_bias": true,
                         "name": "dense_2", "dtype": "float32"
                     }
                 }
@@ -142,7 +144,7 @@ fn main() {
 
     println!("=== Tetris DQN Trainer (Rust) ===");
     println!(
-        "Board: 10x20 | MLP 54->256->64->7 | Episodes: {} | DoubleDQN soft_tau=0.001 LR_decay",
+        "Board: 10x20 | MLP 47->256->64->40 | Episodes: {} | DoubleDQN soft_tau=0.001 LR_decay",
         num_episodes
     );
     println!(
